@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Mèmes - SUPINFO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Générateur de Mèmes</h1>
+            <p>Créez et partagez vos mèmes en quelques clics !</p>
+        </header>
+
+        <main>
+            <!-- Section Upload -->
+            <section class="upload-section">
+                <h2>1. Téléchargez votre image</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <span>📁 Cliquez pour choisir une image</span>
+                        <small>Formats supportés: JPG, PNG, GIF</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Édition -->
+            <section class="edit-section" id="editSection" style="display: none;">
+                <h2>2. Personnalisez votre mème</h2>
+                
+                <div class="editor-container">
+                    <!-- Contrôles de texte -->
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Texte du haut:</label>
+                            <input type="text" id="topText" placeholder="Texte supérieur...">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Texte du bas:</label>
+                            <input type="text" id="bottomText" placeholder="Texte inférieur...">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Couleur du texte:</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Taille du texte:</label>
+                            <input type="range" id="textSize" min="20" max="80" value="40">
+                        </div>
+
+                        <div class="button-group">
+                            <button id="addTextBtn">➕ Ajouter Texte Libre</button>
+                            <button id="resetBtn">🔄 Réinitialiser</button>
+                        </div>
+                    </div>
+
+                    <!-- Zone de prévisualisation -->
+                    <div class="preview-container">
+                        <canvas id="memeCanvas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Actions -->
+            <section class="action-section" id="actionSection" style="display: none;">
+                <h2>3. Téléchargez et partagez</h2>
+                <div class="action-buttons">
+                    <button id="downloadBtn">📥 Télécharger le Mème</button>
+                    <button id="saveBtn">💾 Sauvegarder dans la Galerie</button>
+                    <button id="shareBtn">📤 Partager sur les Réseaux</button>
+                </div>
+            </section>
+
+            <!-- Section Galerie -->
+            <section class="gallery-section">
+                <h2>📸 Galerie des Mèmes</h2>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Les mèmes seront chargés ici dynamiquement -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/fabric-handler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
